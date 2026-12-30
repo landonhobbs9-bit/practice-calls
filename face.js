@@ -32,8 +32,8 @@ class Buyer {
       cameraRotateEnable: false,
       cameraView: 'upper',
       cameraDistance: -0.8,
-      lightAmbientIntensity: 0.9,
-      lightDirectIntensity: 15,
+      lightAmbientIntensity: 0.4,
+      lightDirectIntensity: 7,
       lightDirectColor: '#fff6ea',
       modelPixelRatio: 1 / Math.max(1, devicePixelRatio / 1.5),
     });
