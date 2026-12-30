@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Calls</title>
+<meta name="description" content="Practice sales calls out loud with the AI subscription you already have.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2333c27a'/%3E%3Cpath d='M11 8l3 5-2 2c1 2 3 4 5 5l2-2 5 3c0 2-2 4-4 4C14 24 8 18 8 12c0-2 1-4 3-4z' fill='%230c2537'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./face/three/build/three.module.js", "three/addons/": "./face/three/addons/" } }
+</script>
+</head>
+<body>
+<main class="page">
+  <section class="pick" aria-labelledby="pick-title">
+    <h1 id="pick-title">Who do you want to call?</h1>
+    <p class="intro">Pick a buyer and talk to him out loud. Your own ChatGPT, Claude or Gemini is his voice and his brain.</p>
+
+    <label class="kind-label" for="kind">Kind of call</label>
+    <select id="kind"></select>
+    <div class="buyers" id="buyers"></div>
+
+    <form class="own" id="own" hidden>
+      <label for="own-text">Describe the buyer</label>
+      <textarea id="own-text" rows="4" maxlength="380" placeholder="Runs a small chain of flower shops. Friendly, always short on time, and thinks software is a waste of money."></textarea>
+      <label for="own-guide">What sort of call is it?</label>
+      <select id="own-guide"></select>
+    </form>
+  </section>
+
+  <section class="stage" id="stage" aria-label="The buyer">
+    <img class="still" id="still" src="face/buyer.jpg" alt="The buyer, a man in a grey pinstripe suit, looking at you">
+    <div id="face"></div>
+    <div class="veil" id="veil" hidden>
+      <h2 id="veil-title"></h2>
+      <p id="veil-text"></p>
+      <button class="go" id="bring" type="button">Bring in the buyer</button>
+    </div>
+    <p class="hush" id="hush" role="status" hidden></p>
+    <p class="hush" id="no-face" hidden></p>
+  </section>
+
+  <aside class="call" id="call" aria-labelledby="call-title">
+    <div class="call-in">
+      <p class="call-type" id="call-type"></p>
+      <h2 id="call-title" tabindex="-1"></h2>
+      <p class="call-line" id="call-line"></p>
+      <p class="call-score" id="call-score"></p>
+
+      <div id="setup">
+        <label for="product">What do you sell? <span>Optional</span></label>
+        <input id="product" type="text" maxlength="120" autocomplete="off" placeholder="Scheduling app for repair crews">
+
+        <fieldset>
+          <legend>How tough are they?</legend>
+          <div class="seg" id="levels">
+            <label><input type="radio" name="level" value="easy"><span>Easy</span></label>
+            <label><input type="radio" name="level" value="normal" checked><span>Normal</span></label>
+            <label><input type="radio" name="level" value="hard"><span>Hard</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Which AI do you use?</legend>
+          <div class="seg" id="ais">
+            <label><input type="radio" name="ai" value="chatgpt" checked><span>ChatGPT</span></label>
+            <label><input type="radio" name="ai" value="claude"><span>Claude</span></label>
+            <label><input type="radio" name="ai" value="gemini"><span>Gemini</span></label>
+            <label><input type="radio" name="ai" value="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <button class="go" id="go" type="button"></button>
+        <p class="problem" id="problem" role="alert"></p>
+        <details class="see" id="see">
+          <summary>Read the prompt first (it gives away what they're hiding)</summary>
+          <textarea id="prompt" rows="12" readonly aria-label="The prompt"></textarea>
+        </details>
+      </div>
+
+      <div id="steps" hidden>
+        <p class="copied" role="status" id="copied"></p>
+        <ol id="step-list"></ol>
+        <div class="clock" id="clock">
+          <span class="time" id="time" role="timer">5:00</span>
+          <button type="button" id="clock-btn">Start the clock</button>
+        </div>
+        <p class="stuck" id="stuck"></p>
+        <div class="after">
+          <button type="button" id="again">Copy the prompt again</button>
+          <button type="button" id="back">Change the call</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+<script src="buyers.js"></script>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
